@@ -129,8 +129,10 @@ async function loadContributions(username: string): Promise<Contribution[]> {
   }
 }
 
-export async function getContributions() {
-  return loadContributions("jiesou");
+let contributionsPromise: Promise<Contribution[]> | undefined;
+export function getContributions(): Promise<Contribution[]> {
+  contributionsPromise ??= loadContributions("jiesou");
+  return contributionsPromise;
 }
 
 async function loadPosts(boxesGlob: Record<string, Post>) {
@@ -165,7 +167,10 @@ async function loadPosts(boxesGlob: Record<string, Post>) {
   return raw;
 }
 
-export async function getPosts() {
-  const boxesGlob = import.meta.glob("../../boxes/*.md", { eager: true }) as Record<string, Post>;
-  return loadPosts(boxesGlob);
+let postsPromise: Promise<Post[]> | undefined;
+export function getPosts(): Promise<Post[]> {
+  postsPromise ??= loadPosts(
+    import.meta.glob("../../boxes/*.md", { eager: true }) as Record<string, Post>,
+  );
+  return postsPromise;
 }

@@ -32,6 +32,7 @@ export default defineConfig({
     },
   ],
   image: {
+    service: { entrypoint: "src/lib/githubApiCache.ts" },
     remotePatterns: [
       { protocol: "https", hostname: "avatars.githubusercontent.com" },
       { protocol: "https", hostname: "cdn.jiecs.top" },
@@ -39,6 +40,7 @@ export default defineConfig({
     ],
   },
   vite: {
+
     plugins: [tailwindcss()],
   },
 });
