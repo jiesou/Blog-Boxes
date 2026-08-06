@@ -2,7 +2,7 @@
   "name": "blog-boxes",
   "type": "module",
   "scripts": {
-    "dev": "astro dev",
+    "dev": "astro dev --host",
     "build": "astro build",
     "lint": "astro check"
   },

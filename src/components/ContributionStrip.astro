@@ -1,5 +1,4 @@
 ---
-import { Image } from "astro:assets";
 import type { Contribution, ContributionKind } from "../types";
 
 interface Props {
@@ -29,7 +28,7 @@ const counts = contributions.reduce(
     Contributions
     {(["issue", "pr", "review"] as const)
       .filter((k) => counts[k] > 0)
-      .map((kind, i) => (
+      .map((kind) => (
       <span>
       ·
       <strong class="text-accent">{counts[kind]}</strong> {kind}{"s"}
@@ -48,9 +47,9 @@ const counts = contributions.reduce(
             href={c.url}
             title={c.kinds.join() + "#" + c.number}
           >
-            <Image
+            <img
               class="w-8 h-8 rounded-full bg-white transition-all group-hover:size-12 group-data-[active]:size-12 ease-out"
-              src={c.avatarUrl}
+              src={`${c.avatarUrl}${c.avatarUrl.includes("?") ? "&" : "?"}s=64`}
               alt={c.owner}
               width="64"
               height="64"

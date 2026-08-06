@@ -134,7 +134,11 @@ export async function getContributions() {
 }
 
 async function loadPosts(boxesGlob: Record<string, Post>) {
-  const raw = Object.values(boxesGlob);
+  // glob 返回的模块对象被冻结，需浅拷贝后再挂 repo/归一化 date
+  const raw = Object.values(boxesGlob).map((p) => ({
+    ...p,
+    frontmatter: { ...p.frontmatter },
+  }));
 
   await Promise.all(
     raw.map(async (p) => {
