@@ -8,17 +8,17 @@
   },
   "dependencies": {
     "@tailwindcss/typography": "^0.5.20",
-    "@tailwindcss/vite": "^4.3.1",
+    "@tailwindcss/vite": "^4.3.3",
     "age-encryption": "^0.3.0",
-    "astro": "^6.4.8",
-    "daisyui": "^5.5.23",
-    "tailwindcss": "^4.3.1"
+    "astro": "^7.1.6",
+    "daisyui": "^5.7.16",
+    "tailwindcss": "^4.3.3"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.9",
-    "@types/node": "^26.0.0",
-    "playwright": "^1.61.0",
-    "prettier": "^3.8.4",
+    "@astrojs/check": "^0.9.10",
+    "@types/node": "^26.1.2",
+    "playwright": "^1.62.1",
+    "prettier": "^3.9.6",
     "prettier-plugin-astro": "^0.14.1",
     "typescript": "^6.0.3"
   }

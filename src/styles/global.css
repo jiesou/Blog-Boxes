@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@source "../**/*.astro";
 @plugin "daisyui";
 @plugin "@tailwindcss/typography";
 
