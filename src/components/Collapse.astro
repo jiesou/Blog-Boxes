@@ -1,3 +1,10 @@
+---
+interface Props {
+  id?: string;
+}
+const { id } = Astro.props;
+---
+
 <!--
   Collapse — 折叠内容区。
   这里负责 mask 渐隐视觉过渡。
@@ -21,7 +28,7 @@
            *:text-sm *:font-bold *:text-accent"
     data-collapse-toggle
   >
-    <input type="checkbox" />
+    <input type="checkbox" id={id} />
     <span
       class="swap-on absolute
              group-has-checked/mask:delay-200

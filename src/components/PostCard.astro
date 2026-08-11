@@ -16,6 +16,7 @@ const { post, idSuffix = "", bodyHtml } = Astro.props;
 const { repo } = post;
 const f = post.frontmatter;
 const slug = makeSlug(f);
+const collapseId = `${slug}${idSuffix}-collapse`;
 const total = repo?.languages?.reduce((s, l) => s + l.bytes, 0) ?? 0;
 const langs =
   repo?.languages
@@ -117,7 +118,7 @@ const coverAlt = hasCover
 
       <!-- min-h-0 flex 超级重要 -->
       <div class="flex-1 min-h-0 flex">
-        <Collapse>
+        <Collapse id={collapseId}>
           <div class="mt-2.5 mb-1 prose prose-slate prose-sm" data-encrypted={bodyHtml !== undefined ? slug : undefined}>
             {bodyHtml !== undefined ? <Fragment set:html={bodyHtml} /> : <post.Content />}
           </div>
@@ -284,15 +285,18 @@ const coverAlt = hasCover
     -->
     {
       hasCover && (
-        <div class="overflow-hidden flex-1 min-w-0 md:flex-[1.6]">
+        <label
+          for={collapseId}
+          class="cover-toggle block overflow-hidden flex-1 min-w-0 md:flex-[1.4]"
+        >
           {/* 单图 in-flow：static block 自身撑出 expanded 列高；translate 在 style 块定义 */}
           <Image
             inferSize
             src={f.index_img!}
             alt={coverAlt}
-            class="cover-img block w-full h-auto pointer-events-none select-none"
+            class="cover-img block w-full h-auto select-none"
           />
-        </div>
+        </label>
       )
     }
   </div>
@@ -326,5 +330,13 @@ const coverAlt = hasCover
     :last-child:is(.repo-link, .live-link):not(:hover) {
     color: inherit;
     text-decoration-line: none;
+  }
+
+  /* 图片区：收起 → 放大镜 (zoom-in)；展开 → 缩小镜 (zoom-out) */
+  .cover-toggle {
+    cursor: zoom-in;
+  }
+  .postcard-card:has(:checked) .cover-toggle {
+    cursor: zoom-out;
   }
 </style>
