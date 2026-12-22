@@ -12,7 +12,8 @@ interface Props {
   bodyHtml?: string;
 }
 
-const { post, idSuffix = "", bodyHtml } = Astro.props;
+const { post, idSuffix = "" } = Astro.props;
+const bodyHtml = Astro.props.bodyHtml ?? (post as Post & { bodyHtml?: string }).bodyHtml;
 const { repo } = post;
 const f = post.frontmatter;
 const slug = makeSlug(f);
