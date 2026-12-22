@@ -19,7 +19,7 @@ export interface Frontmatter {
   secret?: boolean;
 }
 
-export type Status = "active" | "done" | "archived";
+export type Status = "active" | "running" | "done" | "archived";
 
 export interface RepoInfo {
   owner: string;

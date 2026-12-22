@@ -87,6 +87,7 @@ const coverAlt = hasCover
               class={`status ${
                 {
                   active: "status-success",
+                  running: "status-primary",
                   done: "status-info",
                   archived: "status-neutral",
                 }[f.status]
@@ -96,6 +97,7 @@ const coverAlt = hasCover
               class={`uppercase ${
                 {
                   active: "text-success/80",
+                  running: "text-primary/80",
                   done: "text-info/80",
                   archived: "text-base-content/80",
                 }[f.status]
